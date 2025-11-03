@@ -1,8 +1,13 @@
 import random
 
 while True:
-    user_action = input("Enter a choice (rock, paper, scissors): ")
     possible_actions = ["rock", "paper", "scissors"]
+    
+    user_action = input("Enter a choice (rock, paper, scissors): ").lower()
+    while user_action not in possible_actions:
+        print("Invalid choice. Please try again.")
+        user_action = input("Enter a choice (rock, paper, scissors): ").lower()
+
     computer_action = random.choice(possible_actions)
     print(f"\nYou chose {user_action}, computer chose {computer_action}.\n")
 
